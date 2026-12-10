@@ -1,16 +1,44 @@
-# ESP32-Intelligent-Nurse-Call-System
-Intelligent Context-Aware Nurse Call System Using ESP32
-This project presents an IoT-based intelligent nurse call system designed to improve patient-to-nurse communication in healthcare environments.
-The system uses ESP32 microcontrollers to establish wireless communication between patient and nurse nodes. Unlike conventional nurse call systems, it incorporates context-aware priority scoring based on patient risk level, ward type, time of day, and motion activity detected using an MPU6050 sensor.
-Key Features:
-- Real-time patient-to-nurse communication using Wi-Fi and HTTP.
-- Context-aware priority scoring (High, Emergency, Critical).
-- MPU6050-based possible fall detection with automatic emergency alerts.
-- Automatic escalation of unanswered patient calls.
-- Zone-based nurse preference and fallback.
-- First-accept-wins nurse assignment mechanism.
-- Multi-patient and multi-nurse support.
-- OLED displays, LED indicators, and buzzer notifications.
-- Call acknowledgment and completion tracking.
-The prototype demonstrates how embedded systems and IoT technologies can support responsive and organized patient assistance workflows.
-Technology Stack: ESP32, Arduino C++, Wi-Fi, HTTP, MPU6050, SSD1306 OLED, and I²C.
+# ESP32 Intelligent Context-Aware Nurse Call System
+
+An ESP32-based IoT prototype for patient-to-nurse communication with context-aware alert prioritisation, zone awareness, acknowledgement, and escalation.
+
+## Architecture
+
+- **Patient nodes:** initiate calls and provide patient/bed context.
+- **Nurse nodes:** receive alerts, present status, accept calls, and acknowledge completion.
+- **Wireless link:** Wi-Fi with HTTP-based communication in the prototype.
+- **Local interface:** SSD1306 OLED, buttons, LEDs, and buzzer.
+- **Motion input:** MPU6050-based activity/fall-event sensing as described in the project.
+
+## Repository structure
+
+```text
+.
+├── docs/                    # Project report and design documentation
+└── firmware/
+    ├── nurse_node/          # Nurse-station ESP32 firmware variants
+    └── patient_node/        # Patient/bed ESP32 firmware variants
+```
+
+## Firmware
+
+The `.ino` files are retained as separate revisions/configurations. Their filenames are intentionally preserved so that previous working variants are not confused with one another.
+
+Open a firmware sketch in Arduino IDE, select the appropriate ESP32 board and port, install the libraries used by that sketch, configure the Wi-Fi credentials and node identifiers, then compile and upload to the corresponding hardware.
+
+Libraries referenced by the firmware include:
+
+- WiFi and HTTPClient (ESP32 Arduino core)
+- Wire
+- Adafruit GFX Library
+- Adafruit SSD1306
+
+## Important security and deployment notes
+
+- Do not commit real Wi-Fi passwords, API keys, or other credentials. Use local configuration or a secrets mechanism.
+- Replace demonstration network settings before deployment.
+- This is an educational prototype, not a certified medical device. It must not be used for real clinical monitoring or emergency response without formal safety engineering, validation, and regulatory approval.
+
+## License
+
+See [LICENSE](LICENSE).
